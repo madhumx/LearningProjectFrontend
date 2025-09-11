@@ -10,7 +10,6 @@ export default function LoginScreen({ navigation, setIsLoggedIn }) {
 
 	const handleLogin = async () => {
 
-		const token = await AsyncStorage.getItem('auth_token')
 		if (!email || !password) {
 			Alert.alert('Error', 'Please fill in both fields');
 			return;
@@ -34,6 +33,7 @@ export default function LoginScreen({ navigation, setIsLoggedIn }) {
 
 			Alert.alert('Success', 'Login Successfull');
 			setIsLoggedIn(true);
+			await AsyncStorage.setItem('auth_token', result.data.token)
 		} catch (error) {
 			console.log(error);
 			Alert.alert('Login Failed', 'Invalid credentials or server error');
@@ -64,7 +64,6 @@ export default function LoginScreen({ navigation, setIsLoggedIn }) {
 				<Button title="Login" onPress={
 					()=>{
 						handleLogin()
-					navigation.navigate("/ProductScreen")
 					}
 
 				} />

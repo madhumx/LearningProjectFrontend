@@ -1,12 +1,10 @@
 import React from 'react'
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet } from 'react-native'
 import DrawerNavigator from "../src/Drawer/DrawerNavigation"
 
 const Home  = () => {
   return (
-    <View style={{flex:1}}>
      <DrawerNavigator></DrawerNavigator>
-    </View>
   )
 }
 

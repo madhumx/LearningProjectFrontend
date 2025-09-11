@@ -3,7 +3,7 @@ import { createDrawerNavigator } from '@react-navigation/drawer';
 import React from 'react';
 import CustomDrawerContent from './CustomDrawerContent';
 import Main from './Main';
-import Setting from './Setting';
+// import Setting from './Setting';
 
 const Drawer = createDrawerNavigator();
 
@@ -49,7 +49,7 @@ const DrawerNavigation = () => {
           },
         }}
       />
-      <Drawer.Screen
+      {/* <Drawer.Screen
         name="Setting"
         component={Setting}
         options={{
@@ -64,7 +64,7 @@ const DrawerNavigation = () => {
             
           },
         }}
-      />
+      /> */}
     </Drawer.Navigator>
   );
 };
